@@ -15,7 +15,7 @@ A multi-hospital ICU dashboard that streams live bedside vitals and predicts eac
 
 **AUROC 0.786** (vs 0.595 for the NEWS2 clinical score) on 11,816 ICU patients from PhysioNet 2012
 
-[▶ Watch the 3-minute demo video](https://girinath11.github.io/TrustICU/) · [Screenshots](#screenshots) · [Results](#results-at-a-glance) · [Run it](#quick-start)
+[▶ Watch the 3-minute demo video](https://girinath11.github.io/TrustICU/) ([mp4](docs/video/TrustICU_Walkthrough.mp4)) · [Screenshots](#screenshots) · [Results](#results-at-a-glance) · [Run it](#quick-start)
 
 ![TrustICU demo](docs/images/demo.gif)
 
@@ -75,7 +75,7 @@ ICU patients often show warning signs in their vitals and labs hours before they
 
 ## Quick start
 
-**Windows, one click:** install Python 3.11+ from [python.org](https://www.python.org/downloads/) (tick "Add python.exe to PATH"), download `TrustICU-windows.zip` from the [latest release](../../releases/latest), extract it and double-click `start-windows.bat`. The first run downloads the open PhysioNet data (about 20 MB), installs packages and builds the demo in about 10 minutes; then open http://localhost:8000 and sign in with any demo account (password `trusticu-demo`).
+**Windows, one click:** install Python 3.11+ from [python.org](https://www.python.org/downloads/) (tick "Add python.exe to PATH"), click **Code → Download ZIP** on this page, extract it and double-click `start-windows.bat`. The first run downloads the open PhysioNet data (about 20 MB), installs packages and builds the demo in about 10 minutes; then open http://localhost:8000 and sign in with any demo account (password `trusticu-demo`).
 
 Developers and Docker: see [Run it locally](#run-it-locally-developers) and [Run it with Docker](#run-it-with-docker) below.
 
@@ -138,11 +138,11 @@ Bedside devices send JSON to `POST /api/device/readings` with their hospital's `
 
 Needs only Python 3.11 or newer from [python.org](https://www.python.org/downloads/) (tick "Add python.exe to PATH" during setup).
 
-1. Download `TrustICU-windows.zip` from the [latest release](../../releases/latest) and extract it.
+1. Click **Code → Download ZIP** on this page (or `git clone` it) and extract it.
 2. Double-click `start-windows.bat`.
 3. The first run downloads the PhysioNet 2012 data, installs packages and builds the demo, which takes about 10 minutes. After that it starts in seconds. The dashboard opens at http://localhost:8000.
 
-The release zip includes the built dashboard in `backend/static/`. From a git checkout, build it once with `cd frontend && npm install && npm run build`, then copy `frontend/dist` to `backend/static`.
+The built dashboard is included in `backend/static/`. After changing the frontend, rebuild it with `cd frontend && npm install && npm run build`, then copy `frontend/dist` to `backend/static`.
 
 ## Run it locally (developers)
 
