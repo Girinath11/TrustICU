@@ -1,0 +1,5 @@
+trusticu.db*
+data/runtime/
+__pycache__/
+.pytest_cache/
+data/physionet2012/*.csv

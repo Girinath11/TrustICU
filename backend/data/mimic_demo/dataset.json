@@ -1,0 +1,6 @@
+{
+ "name": "MIMIC-IV Clinical Database Demo",
+ "target": "24h",
+ "demo": true,
+ "url": "https://physionet.org/content/mimic-iv-demo/"
+}

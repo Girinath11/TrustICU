@@ -1,0 +1,47 @@
+# One command starts the database, API, monitor simulator and dashboard:
+#   docker compose up --build
+# Then open http://localhost:8080 and sign in with a demo account (see README).
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: trusticu
+      POSTGRES_USER: trusticu
+      POSTGRES_PASSWORD: trusticu
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trusticu"]
+      interval: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://trusticu:trusticu@db:5432/trusticu
+      TRUSTICU_JWT_SECRET: ${TRUSTICU_JWT_SECRET:-change-me-in-production}
+      TRUSTICU_RUNTIME_DIR: /runtime
+    volumes: [runtime:/runtime]
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 5s
+      retries: 30
+
+  simulator:
+    build: ./backend
+    command: ["python", "-m", "simulator.run", "--api", "http://backend:8000", "--speed", "${SIM_SPEED:-60}", "--devices", "/runtime/devices.json"]
+    volumes: [runtime:/runtime]
+    depends_on:
+      backend: { condition: service_healthy }
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    depends_on: [backend]
+    ports: ["8080:80"]
+
+volumes:
+  pgdata:
+  runtime:

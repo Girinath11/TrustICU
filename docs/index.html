@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustICU: ICU deterioration prediction dashboard (demo video)</title>
+<meta name="description" content="TrustICU: a live multi-hospital ICU dashboard that predicts in-hospital mortality risk with explainable deep learning. AUROC 0.786 on PhysioNet 2012.">
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#eaf6ef;color:#173b2e}
+  main{max-width:1040px;margin:0 auto;padding:40px 20px 60px}
+  h1{margin:0 0 6px;font-size:2.2rem;color:#2f6f57}
+  .sub{margin:0 0 22px;font-size:1.1rem}
+  video{width:100%;border-radius:14px;box-shadow:0 10px 30px rgba(47,111,87,.25);background:#000}
+  .stats{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+  .stat{background:#fff;border-radius:12px;padding:12px 16px;flex:1 1 180px}
+  .stat b{display:block;font-size:1.5rem;color:#2f6f57}
+  a.btn{display:inline-block;margin:6px 10px 0 0;padding:10px 18px;border-radius:999px;background:#2f6f57;color:#fff;text-decoration:none;font-weight:600}
+  a.btn.alt{background:#43d14b;color:#173b2e}
+  footer{margin-top:28px;font-size:.9rem;opacity:.8}
+</style>
+</head>
+<body>
+<main>
+  <h1>TrustICU</h1>
+  <p class="sub">Intelligent ICU Deterioration Prediction &amp; Clinical Decision Support System: live bedside vitals, explainable mortality risk, alerts and handover for small hospitals.</p>
+  <video controls preload="metadata" poster="video/poster.jpg">
+    <source src="video/TrustICU_Walkthrough.mp4" type="video/mp4">
+  </video>
+  <div class="stats">
+    <div class="stat"><b>0.786</b>AUROC (NEWS2: 0.595)</div>
+    <div class="stat"><b>0.395</b>AUPRC (NEWS2: 0.189)</div>
+    <div class="stat"><b>11,816</b>ICU patients, PhysioNet 2012</div>
+    <div class="stat"><b>~11 ms</b>to score a patient on a laptop CPU</div>
+  </div>
+  <a class="btn" href="https://github.com/Girinath11/TrustICU">Source code on GitHub</a>
+  <a class="btn alt" href="https://github.com/Girinath11/TrustICU/releases/latest">Download and run</a>
+  <footer>B.Tech (ECE) honors project by Girinath A, Karunya Institute of Technology and Sciences. Research prototype, not a medical device; all hospitals and staff are fictional.</footer>
+</main>
+</body>
+</html>

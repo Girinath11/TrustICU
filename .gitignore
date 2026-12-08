@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+backend/trusticu.db*
+backend/data/runtime/
+frontend/node_modules/
+frontend/dist/
+backend/data/physionet2012/*.csv
+backend/static/
+backend/.venv/
+backend/keys/
+backend/data/physionet2012/raw/*.tar.gz
+backend/data/physionet2012/raw/*.txt
+backend/data/physionet2012/raw/*.part
+*.tsbuildinfo

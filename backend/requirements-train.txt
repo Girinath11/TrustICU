@@ -1,0 +1,4 @@
+# Extra packages needed only to retrain the models (python -m ml.train).
+# Serving runs the GRU models in numpy, so the API image does not need torch.
+-r requirements.txt
+torch==2.15.0
